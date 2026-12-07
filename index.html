@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJ Lex-P · Site Oficial</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap">
+<style>
+:root{--bg:#09090B;--bg2:#121216;--amber:#F59E0B;--blue:#0EA5E9;--cta:#F97316;--tx:#fff;--mut:#a1a1aa;--display:"Clash Display",Satoshi,sans-serif;--sans:Satoshi,system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6;padding-bottom:96px}
+h1,h2,h3,.logo{font-family:var(--display);font-weight:600}
+section{padding:80px 6vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}h2 span{color:var(--amber)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px clamp(18px,2.4vw,40px);background:rgba(9,9,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(9,9,11,.8);z-index:21}
+.logo{font-weight:600;letter-spacing:.06em;font-size:1.2rem;flex:none}.logo b{color:var(--amber)}
+nav{display:flex;gap:clamp(10px,1.5vw,18px);align-items:center;margin-left:auto;font-size:.74rem;font-weight:600}nav a{color:var(--tx);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--amber)}
+nav a.bk{background:var(--cta);padding:7px 14px;border-radius:99px;color:#fff}
+nav a.bk:hover{color:#fff}
+.hero h1{display:flex;flex-direction:column;gap:2px;font-size:clamp(1.65rem,2.55vw,2.5rem);line-height:.98;margin:8px 0 12px;letter-spacing:-.03em;font-weight:600}.hero h1 em{font-style:normal;color:var(--amber)}
+.hero h1 span{display:block;white-space:nowrap}
+.tag{color:var(--blue);font-weight:600;letter-spacing:.14em;font-size:.72rem;line-height:1.45}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 .95rem var(--sans);padding:14px 26px;border-radius:99px;text-decoration:none;color:#fff;background:var(--cta);margin:18px 10px 0 0;transition:transform .2s}
+.btn:hover{transform:scale(1.04)}.btn.ghost{background:transparent;border:1px solid #fff6}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--bg2);border:1px solid #ffffff12;border-radius:16px;padding:22px;transition:.3s}.card:hover{border-color:var(--amber);transform:translateY(-4px)}
+.card p{color:var(--mut);font-size:.9rem}.num{font-family:var(--display);font-size:2.6rem;color:var(--amber);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chip{background:var(--bg2);color:var(--mut);border:1px solid #ffffff18;padding:7px 16px;border-radius:99px;cursor:pointer;font:500 .85rem var(--sans)}.chip.on{background:var(--amber);color:#000}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.ph{aspect-ratio:4/5;border-radius:12px;cursor:zoom-in;display:flex;align-items:flex-end;padding:12px;font-size:.8rem;font-weight:600;transition:transform .3s}.ph:hover{transform:scale(1.03)}
+.ep{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg2);padding:20px;border-radius:16px}
+.row{display:flex;align-items:center;gap:16px;background:var(--bg2);padding:16px 20px;border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
+.date{font-family:var(--display);color:var(--amber);font-weight:700;min-width:64px}.row div{flex:1;min-width:160px}.row small{color:var(--mut)}
+.st{border:1px solid var(--blue);color:var(--blue);padding:5px 14px;border-radius:99px;font-size:.78rem}
+#booking{max-width:none;background:linear-gradient(165deg,#031526 0%,#0a4a86 46%,#06284d 100%);padding:76px 5vw 100px}
+.book{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,.84fr) minmax(300px,1.16fr);gap:clamp(28px,4vw,60px);align-items:start}
+.book-side h2{color:#fff;margin:8px 0 14px}
+.note{color:#e7eef7;opacity:.92;margin:0 0 26px;font-size:.98rem;max-width:42ch}
+.steps{list-style:none;display:grid;gap:16px;padding:0}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{font-family:var(--display),sans-serif;color:var(--amber);font-size:1.2rem;line-height:1;min-width:32px}
+.steps span{color:#f4f4f5;font-size:.95rem;padding-top:1px}
+#fm{background:rgba(3,10,24,.62);border:1px solid #ffffff2b;border-radius:24px;padding:24px 22px 20px;box-shadow:0 28px 70px #0006}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+.f{margin:0 0 14px;position:relative;min-width:0}
+.fgrid .f{margin:0}
+.f label{font-size:.75rem;font-weight:600;letter-spacing:.02em;color:#f4f4f5;display:block;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-width:0;background:#ffffff14;border:1px solid #ffffff38;border-radius:12px;color:#fff;font:400 1rem var(--sans);padding:12px 12px;outline:0}
+.f textarea{resize:vertical;min-height:88px}
+.f input::placeholder,.f textarea::placeholder{color:#ffffff80}
+.f select option{color:#111}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px #f59e0b40}
+.f .m{display:none;color:#fecaca;font-size:.74rem;margin-top:5px}.f.err .m{display:block}
+.f.err input,.f.err select,.f.err textarea,.f.err .type{border-color:#fecaca}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.type{border:1px solid #ffffff3d;background:#ffffff14;color:#fff;border-radius:99px;padding:8px 13px;cursor:pointer;font:600 .8rem var(--sans)}
+.type.on{background:var(--amber);color:#14120a;border-color:var(--amber)}
+.ph2{display:flex;gap:8px}.ph2 select{width:98px;flex:none}.ph2 input{flex:1}
+.cover{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
+.cover>span{font-size:.84rem;font-weight:600}
+.seg{display:flex;background:#ffffff12;border:1px solid #ffffff2a;border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font:600 .78rem var(--sans)}
+.seg button.on{background:var(--cta)}
+.sub{width:100%;margin:4px 0 0;padding:15px;font-size:1rem;letter-spacing:.06em}
+.fine{margin:12px 0 0;font-size:.78rem;color:#ffffffc7;line-height:1.45}
+@media(max-width:820px){.book,.fgrid{grid-template-columns:1fr}#fm{padding:20px 16px 16px}}
+.sp{display:none;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-3px;margin-right:8px}.loading .sp{display:inline-block}@keyframes r{to{transform:rotate(360deg)}}
+.mo{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.mo.on{display:flex}
+.box{background:var(--bg2);border:1px solid var(--amber);border-radius:20px;padding:28px;max-width:520px;width:100%;max-height:90vh;overflow:auto;animation:z .4s}@keyframes z{from{transform:scale(.85);opacity:0}}
+.code{font-family:var(--display);font-size:2rem;color:var(--amber);font-weight:700}
+pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:10px;font:.78rem/1.5 ui-monospace,monospace;margin:14px 0;color:#d4d4d8}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:100%;background:rgba(18,18,22,.92);backdrop-filter:blur(14px);border-top:1px solid #ffffff18;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,3vw,4vw) calc(10px + env(safe-area-inset-bottom,0px))}
+.pl{width:42px;height:42px;border-radius:50%;border:0;background:var(--amber);cursor:pointer;font-size:1rem;flex:none}
+.who{min-width:0;flex:0 1 9rem}
+.mode{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.mode::-webkit-scrollbar{display:none}.mode button{background:#ffffff12;border:0;color:#fff;border-radius:99px;padding:6px 12px;font:600 .74rem var(--sans);cursor:pointer;white-space:nowrap;flex:none}.mode button.on{background:var(--blue)}
+.bar{flex:1 1 48px;height:4px;background:#ffffff25;border-radius:9px;min-width:28px}.bar i{display:block;height:100%;width:0;background:var(--amber);border-radius:9px}
+.t{font-size:.78rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv{opacity:0;transform:scale(.94) translateY(20px);transition:.8s}.rv.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--mut);padding:34px 20px 24px;font-size:.8rem}
+.fsoc{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px;font-weight:600;letter-spacing:.03em}
+
+.hero{min-height:100dvh;max-width:none;width:100%;margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:center;padding:calc(64px + env(safe-area-inset-top,0px)) clamp(18px,2.4vw,40px) calc(76px + env(safe-area-inset-bottom,0px));position:relative;background:radial-gradient(circle at 78% 22%,#0EA5E944,transparent 46%),radial-gradient(circle at 4% 92%,#F59E0B2b,transparent 42%),var(--bg)}
+.hero>.hcopy{position:relative;z-index:2;min-width:0;max-width:none}
+.live{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin-bottom:10px;padding:4px 10px 4px 8px;border:1px solid #ffffff24;border-radius:99px;background:#ffffff0c;color:#e4e4e7;font-size:.72rem;font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d39999;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}}
+.hero .lead{color:#d4d4d8;font-size:.98rem;line-height:1.45;max-width:62ch}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.occ button{border:1px solid #ffffff30;background:#ffffff10;color:#fff;border-radius:99px;padding:6px 12px;font:600 .78rem var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.occ button:hover{border-color:var(--amber)}
+.occ button.on{background:var(--amber);color:#14120a;border-color:var(--amber)}
+.proof{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:14px 0 0}
+.proof li{display:flex;align-items:center;gap:7px;color:#e4e4e7;font-size:.8rem;font-weight:600}
+.proof li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+.proof a{color:inherit;text-decoration:none}.proof a:hover{color:var(--amber)}
+.proof b{font-family:var(--display),sans-serif;color:#fff;font-weight:700}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero .acts .btn{margin:0}
+.avail{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:10px;color:#a1a1aa;font-size:.76rem;line-height:1.4}
+.avail span:first-child::after{content:"·";margin:0 8px;color:#ffffff55}
+.hcopy>*{animation:rise .7s ease both}
+.hcopy>*:nth-child(2){animation-delay:.06s}
+.hcopy>*:nth-child(3){animation-delay:.12s}
+.hcopy>*:nth-child(4){animation-delay:.18s}
+.hcopy>*:nth-child(5){animation-delay:.24s}
+.hcopy>*:nth-child(6){animation-delay:.3s}
+.hcopy>*:nth-child(7){animation-delay:.36s}
+.hcopy>*:nth-child(8){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hcopy>*,.live i{animation:none}}
+.hero>.shot{position:relative;z-index:2;justify-self:end;width:min(48vw,720px,calc((100dvh - 180px) * .8))}
+.frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid #ffffff38;background:#07070c;box-shadow:0 26px 70px #000c}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .35s}.slide.on{opacity:1}
+.frame img.bl{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(22px) brightness(.42)}
+.frame img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;z-index:1}
+.hud{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+.cap{font-size:.78rem;font-weight:600;color:#e4e4e7;text-align:center}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#ffffff55;cursor:pointer}
+.dots button.on{width:26px;background:var(--amber)}
+.box .btn{margin:12px 8px 0 0}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:auto;align-items:start;padding-top:104px;gap:16px}
+ .hero>.shot{justify-self:center;width:min(92vw,520px,calc((100dvh - 200px) * .8));order:-1}
+ .hero h1{font-size:clamp(1.32rem,5.9vw,1.7rem)}
+ .tag{letter-spacing:.08em;font-size:.66rem}
+ .tagsep{display:none}
+ .tag2{display:block;margin-top:2px}
+ .hero .acts{flex-direction:column;align-items:stretch}
+ .hero .acts .btn{text-align:center;padding:13px 16px}
+}
+@media(max-width:760px){
+ header{flex-wrap:wrap;align-items:flex-start;row-gap:6px;padding:8px 16px}
+ nav{flex:1 1 100%;width:100%;min-width:0;margin-left:0;justify-content:flex-start;flex-wrap:wrap;gap:6px 12px;font-size:.68rem}
+ .hero{padding-top:112px}
+}
+.gal{display:block;columns:220px;column-gap:12px}
+.gi{break-inside:avoid;margin:0 0 12px;position:relative;cursor:zoom-in;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.gi img{display:block;width:100%;height:auto}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.78rem;font-weight:600;background:linear-gradient(0deg,#000c,transparent);opacity:0;transition:.25s}
+.gi:hover figcaption,.gi:focus-within figcaption{opacity:1}
+@media(hover:none){.gi figcaption{opacity:1}}
+#lbc{max-width:94vw;width:auto;background:none;border:0;padding:0}
+.lbi{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;object-fit:contain;margin:auto;border-radius:10px}
+.trust{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;background:#ffffff10}
+.trust article{background:var(--bg);padding:18px 14px;text-align:center;min-width:0}
+.trust b{display:block;font-family:var(--display);font-weight:600;font-size:.98rem;letter-spacing:-.02em}
+.trust span{display:block;color:var(--mut);font-size:.78rem;margin-top:3px}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.set{background:var(--bg2);border:1px solid #ffffff14;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.setph{position:relative;height:230px;background:#07070c}
+.setph img{position:absolute;inset:0;width:100%;height:100%}
+.setph .bl{object-fit:cover;filter:blur(16px) brightness(.4);transform:scale(1.12)}
+.setph .fg{object-fit:contain;object-position:center center}
+.set .setbody{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.set h3{font-size:1.25rem;margin:0}
+.set p{color:var(--mut);font-size:.9rem;margin:0}
+.set .btn{margin:8px 0 0;text-align:center}
+.kicker{color:var(--blue);font-weight:600;letter-spacing:.16em;font-size:.72rem;margin-bottom:8px}
+.reel{overflow:hidden;margin:8px 0 28px}
+.reel-track{display:flex;gap:14px;width:max-content;animation:slide 46s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+.tile{position:relative;width:148px;height:186px;border:0;padding:0;border-radius:16px;overflow:hidden;background:#07070c;flex:none;cursor:zoom-in}
+.tile img{position:absolute;inset:0;width:100%;height:100%}
+.tile .bl{object-fit:cover;filter:blur(12px) brightness(.4);transform:scale(1.15)}
+.tile .fg{object-fit:contain}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.invite{max-width:none;margin:0;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:42px clamp(18px,4vw,64px);background:radial-gradient(circle at 90% 20%,#F59E0B22,transparent 42%),#100e0c;border-top:1px solid #ffffff14}
+.invite h2{margin:0 0 8px}
+.invite .note{margin:0;max-width:48ch}
+.invite .btn{margin:0;flex:none}
+footer{text-align:center}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1100px;margin:0 auto 10px}
+.ft .logo{font-size:1rem}
+@media(max-width:800px){
+ .trust{grid-template-columns:1fr 1fr}
+ .sets{grid-template-columns:1fr}
+ .setph{height:260px}
+ .invite{align-items:stretch}
+ .invite .btn{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .reel-track{animation:none}
+ .reel{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DJ <b>LEX-P</b></div>
+ <nav><a href="#inicio">INÍCIO</a><a href="#bio">BIO &amp; VIBE</a><a href="#musica">MÚSICA &amp; SETS</a><a href="#galeria">GALERIA</a><a href="#agenda">AGENDA</a><a href="#booking" class="bk">BOOKINGS</a></nav>
+</header>
+
+<section class="hero" id="inicio">
+ <div class="hcopy">
+  <p class="live"><i></i>Agenda aberta · Beira, Maputo &amp; Tour</p>
+  <p class="tag">BEIRA · MOÇAMBIQUE<span class="tagsep"> · </span><span class="tag2">BOOKING NACIONAL &amp; INTERNACIONAL</span></p>
+  <h1><span>A pista <em>explode.</em></span><span>O teu evento vira <em>história.</em></span></h1>
+  <p class="lead">Pista afiada, cabine Pioneer e microfone ao vivo. Festivais, casamentos e marcas — Amapiano, Afro House, Afrobeats, Hip-Hop e Open Format.</p>
+  <div class="occ" id="occ">
+   <button type="button" data-mode="0" data-type="Festival / Club">Festivais</button>
+   <button type="button" data-mode="1" data-type="Casamento">Casamentos</button>
+   <button type="button" data-mode="2" data-type="Corporativo">Corporativo</button>
+   <button type="button" data-mode="2" data-type="Sunset">Sunset</button>
+  </div>
+  <ul class="proof">
+   <li><b>+120</b> Eventos</li>
+   <li><a href="https://instagram.com/real_djlexp" target="_blank" rel="noopener">@real_djlexp</a></li>
+   <li>Atendimento direto para Booking</li>
+  </ul>
+  <div class="acts"><a class="btn" href="#booking">SOLICITAR BOOKING</a><a class="btn ghost" href="#musica" onclick="play(0)">OUVIR PRÉVIA DE SETS</a></div>
+  <p class="avail"><span>Datas sujeitas a confirmação</span><span>Rider técnico disponível para produtores</span></p>
+ </div>
+ <div class="shot">
+  <div class="frame" aria-label="Fotos do DJ Lex-P">
+   <div class="slide on" data-cap="Cabine Pioneer"><img class="bl" src="img/lexp-01.webp" alt="" aria-hidden="true"><img class="fg" src="img/lexp-01.webp" alt="DJ Lex-P na cabine Pioneer ao pôr do sol" width="1280" height="1600"></div>
+   <div class="slide" data-cap="Festival Open Air"><img class="bl" src="img/lexp-07.webp" alt="" aria-hidden="true"><img class="fg" src="img/lexp-07.webp" alt="DJ Lex-P no festival open air" width="1280" height="1600"></div>
+   <div class="slide" data-cap="Painel LED"><img class="bl" src="img/lexp-02.webp" alt="" aria-hidden="true"><img class="fg" src="img/lexp-02.webp" alt="DJ Lex-P diante do painel LED" width="959" height="1280"></div>
+   <div class="slide" data-cap="Editorial"><img class="bl" src="img/lexp-04.webp" alt="" aria-hidden="true"><img class="fg" src="img/lexp-04.webp" alt="DJ Lex-P em editorial amarelo" width="960" height="1280"></div>
+   <div class="slide" data-cap="Silhueta"><img class="bl" src="img/lexp-10.webp" alt="" aria-hidden="true"><img class="fg" src="img/lexp-10.webp" alt="DJ Lex-P em silhueta azul" width="853" height="1067"></div>
+  </div>
+  <div class="hud"><span class="cap" id="cap">Cabine Pioneer</span><div class="dots" id="dots"></div></div>
+ </div>
+</section>
+
+<section class="trust" aria-label="Porque fechar com o DJ Lex-P">
+ <article><b>Cabine Pioneer</b><span>CDJ e mesa de club, sem improviso</span></article>
+ <article><b>Resposta em 24h</b><span>A equipa confirma se a data está livre</span></article>
+ <article><b>Rider técnico</b><span>Pronto para o produtor e para o palco</span></article>
+ <article><b>Beira ao mundo</b><span>Maputo, tour e booking internacional</span></article>
+</section>
+
+<section id="bio">
+ <h2>Bio &amp; <span>Vibe</span></h2>
+ <p class="rv" style="color:var(--mut);max-width:720px;margin-bottom:30px">Do casamento ao festival, o DJ Lex-P adapta o set ao público: grooves de Amapiano, batidas Afro House, hits de Afrobeats e Hip-Hop, tudo com presença de palco e leitura de pista irrepreensível.</p>
+ <div class="grid" style="margin-bottom:40px">
+  <div class="card rv"><div class="num" data-n="120">0</div><p>Eventos realizados</p></div>
+  <div class="card rv"><div class="num" data-n="12">0</div><p>Cidades</p></div>
+  <div class="card rv"><div class="num" data-n="1800">0</div><p>Horas de pista</p></div>
+ </div>
+ <div class="grid">
+  <div class="card rv"><h3>Club &amp; Festival Set</h3><p>Sets de 2 a 4 horas com energia máxima.</p></div>
+  <div class="card rv"><h3>Casamentos &amp; Galas VIP</h3><p>Cerimónia, jantar e pista, tudo sem falhas.</p></div>
+  <div class="card rv"><h3>Corporativos &amp; Sunset</h3><p>Ambiente sofisticado, de Afro Lounge a Deep House.</p></div>
+  <div class="card rv"><h3>Full Experience</h3><p>DJ + som + luz, solução completa chave na mão.</p></div>
+ </div>
+</section>
+
+<section id="musica">
+ <p class="kicker">MÚSICA</p>
+ <h2>Escolhe a <span>vibe</span></h2>
+ <p style="color:var(--mut);max-width:62ch;margin:-8px 0 22px">Três modos. O player fica contigo enquanto vês fotos, a agenda e o pedido de booking.</p>
+ <div class="sets">
+  <article class="set">
+   <div class="setph"><img class="bl" src="img/lexp-01.webp" alt=""><img class="fg" src="img/lexp-01.webp" alt="DJ Lex-P na cabine Pioneer"></div>
+   <div class="setbody"><h3>Festival / Club</h3><p>Pista cheia, transições firmes e energia de palco durante 2 a 4 horas.</p><button class="btn" type="button" onclick="play(0)">OUVIR ESTE MODO</button></div>
+  </article>
+  <article class="set">
+   <div class="setph"><img class="bl" src="img/lexp-04.webp" alt=""><img class="fg" src="img/lexp-04.webp" alt="DJ Lex-P em editorial"></div>
+   <div class="setbody"><h3>Casamento</h3><p>Da entrada ao último tema. Leitura de sala, sem falhar o momento dos noivos.</p><button class="btn" type="button" onclick="play(1)">OUVIR ESTE MODO</button></div>
+  </article>
+  <article class="set">
+   <div class="setph"><img class="bl" src="img/lexp-07.webp" alt=""><img class="fg" src="img/lexp-07.webp" alt="DJ Lex-P em open air"></div>
+   <div class="setbody"><h3>Sunset / Corporativo</h3><p>Afro lounge e deep house para marcas, galas e fim de tarde.</p><button class="btn" type="button" onclick="play(2)">OUVIR ESTE MODO</button></div>
+  </article>
+ </div>
+</section>
+
+<section id="galeria">
+ <p class="kicker">MOMENTOS</p>
+ <h2>A pista, <span>em movimento</span></h2>
+ <div class="reel" aria-label="Fotos do DJ Lex-P em movimento"><div class="reel-track" id="reel"></div></div>
+ <h2><span>Galeria</span> &amp; Press Kit</h2>
+ <div class="chips" id="chips"></div>
+ <div class="gal" id="gal"></div>
+ <div class="ep"><strong style="flex:1;min-width:200px">Promoter Press Kit</strong>
+  <button class="chip" onclick="dl('Rider Técnico')">Rider Técnico (CDJ/DJM)</button>
+  <button class="chip" onclick="dl('Logótipo Oficial')">Logótipo Oficial</button>
+  <button class="chip" onclick="dl('Fotos de Imprensa')">Fotos de Imprensa</button></div>
+</section>
+
+<section id="agenda">
+ <h2>Tour &amp; <span>Eventos</span></h2>
+ <div id="ag"></div>
+</section>
+
+<section class="invite">
+ <div>
+  <p class="kicker">BOOKING</p>
+  <h2>A pista está <span>à tua espera.</span></h2>
+  <p class="note">Festival, casamento ou marca. Diz a cidade e a data. A resposta chega em até 24 horas, e a reserva só fecha depois da confirmação.</p>
+ </div>
+ <a class="btn" href="#booking">SOLICITAR BOOKING</a>
+</section>
+
+<section id="booking">
+ <div class="book">
+  <div class="book-side">
+   <div class="tag">BOOKING</div>
+   <h2>Marca a data.<br><span>O resto alinhamos.</span></h2>
+   <p class="note">Diz a cidade, o tipo de evento e como falar contigo. Cachet, som e deslocação fecham-se depois de ver se a data está livre.</p>
+   <ol class="steps">
+    <li><b>01</b><span>Envias só o essencial do evento</span></li>
+    <li><b>02</b><span>A equipa confirma a disponibilidade</span></li>
+    <li><b>03</b><span>Respondemos no WhatsApp com as condições</span></li>
+   </ol>
+  </div>
+  <form id="fm" novalidate onsubmit="return false">
+   <div class="f" data-r="1">
+    <label>Tipo de evento *</label>
+    <div class="types" id="types"></div>
+    <input type="hidden" id="etype">
+    <span class="m"></span>
+   </div>
+   <div class="fgrid">
+    <div class="f" data-r="1"><label for="date">Data *</label><input id="date" type="date"><span class="m"></span></div>
+    <div class="f" data-r="1"><label for="city">Cidade *</label><input id="city" type="text" placeholder="Beira, Maputo…" autocomplete="address-level2"><span class="m"></span></div>
+    <div class="f"><label for="place">Local ou nome do evento</label><input id="place" type="text" placeholder="Club, casamento, festival…"><span class="m"></span></div>
+    <div class="f"><label for="ptime">Horário do set</label><input id="ptime" type="text" placeholder="22:00 – 01:00"><span class="m"></span></div>
+    <div class="f" data-r="1"><label for="name">O teu nome *</label><input id="name" type="text" autocomplete="name"><span class="m"></span></div>
+    <div class="f" data-r="1" data-p="1"><label for="phone">WhatsApp *</label><div class="ph2"><select id="cc" aria-label="Indicativo"><option>+258</option><option>+27</option><option>+351</option><option>+55</option><option>+44</option></select><input id="phone" type="tel" inputmode="tel" placeholder="84 123 4567" autocomplete="tel"></div><span class="m"></span></div>
+   </div>
+   <div class="f" data-r="1"><label for="email">Email *</label><input id="email" type="email" autocomplete="email" placeholder="nome@email.com"><span class="m"></span></div>
+   <div class="f"><label for="note">Notas</label><textarea id="note" rows="3" placeholder="Duração, convidados, ou o que a pista não pode perder."></textarea><span class="m"></span></div>
+   <div class="cover"><span>Viagem e estadia</span><div class="seg" id="cover"><button type="button" class="on" data-v="A combinar">A combinar</button><button type="button" data-v="Organizador cobre">Organizador cobre</button></div></div>
+   <button class="btn sub" id="sb" type="button"><span class="sp"></span>PEDIR DISPONIBILIDADE</button>
+   <p class="fine">O envio não reserva a data. A equipa responde directamente e a reserva só fica fechada depois da confirmação.</p>
+  </form>
+ </div>
+</section>
+<footer>
+ <div class="ft"><div class="logo">DJ <b>LEX-P</b></div><div class="fsoc"><span>Facebook</span><span>TikTok</span><span>Instagram</span><span>YouTube</span><span>SoundCloud</span></div></div>
+ <p>Beira · Moçambique · Booking nacional e internacional</p>
+ <p>© 2026 DJ Lex-P · djlexp.co.mz</p>
+</footer>
+
+<div class="player">
+ <button class="pl" id="pl" aria-label="Play/Pause" onclick="tog()">▶</button>
+ <div class="who"><div class="t" id="tt">Modo Festival / Club</div></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="mode" id="md"></div>
+</div>
+
+<div class="mo" id="lb" onclick="this.classList.remove('on')"><div class="box" id="lbc" style="text-align:center"></div></div>
+<div class="mo" id="ok"><div class="box" id="okc"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* ---- Hero slideshow ---- */
+let si=0;const sl=[...document.querySelectorAll('.frame .slide')];
+const dots=$('#dots'),cap=$('#cap');
+dots.innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Foto ${i+1}" class="${i?'':'on'}"></button>`).join('');
+function go(i){sl[si].classList.remove('on');si=(i+sl.length)%sl.length;sl[si].classList.add('on');cap.textContent=sl[si].dataset.cap||'';[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===si))}
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))};
+setInterval(()=>go(si+1),5000);
+/* ---- Player ---- */
+const modes=[{n:'Modo Festival / Club',d:3600},{n:'Modo Casamento',d:2700},{n:'Modo Sunset / Corporativo',d:3000}];
+let cur=0,playing=false,pos=0;
+$('#md').innerHTML=modes.map((m,i)=>`<button onclick="play(${i})" data-i="${i}">${m.n.replace('Modo ','')}</button>`).join('');
+function ui(){$('#pl').textContent=playing?'❚❚':'▶';$('#tt').textContent=modes[cur].n;document.querySelectorAll('#md button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur))}
+function play(i){cur=i;pos=0;playing=true;ui()}function tog(){playing=!playing;ui()}
+setInterval(()=>{if(playing){pos=(pos+1)%60;$('#pb').style.width=(pos/60*100)+'%'}},500);ui();
+/* ---- Reveal + counters ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const n=e.target.querySelector('[data-n]');if(n&&!n.done){n.done=1;const t=+n.dataset.n;let c=0;const id=setInterval(()=>{c=Math.min(t,c+Math.ceil(t/50));n.textContent=c+'+';if(c>=t)clearInterval(id)},30)}}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* ---- Gallery ---- */
+const cats=['Todos','Palco & Público','Editorial & Estúdio'];
+const items=[["Palco & Público", "Cabine Pioneer ao pôr do sol", "lexp-01.webp", 1280, 1600], ["Palco & Público", "Painel LED LEX-P", "lexp-02.webp", 959, 1280], ["Palco & Público", "Microfone ao vivo diante do painel LED", "lexp-03.webp", 959, 1280], ["Editorial & Estúdio", "Editorial em amarelo", "lexp-04.webp", 960, 1280], ["Palco & Público", "Luz azul e vermelha na cabine", "lexp-05.webp", 1200, 1600], ["Editorial & Estúdio", "Retrato a preto e branco", "lexp-06.webp", 1200, 1599], ["Palco & Público", "Festival Open Air", "lexp-07.webp", 1280, 1600], ["Palco & Público", "Pista escura, vista do público", "lexp-08.webp", 1200, 1600], ["Editorial & Estúdio", "Editorial com halo de luz", "lexp-09.webp", 853, 1067], ["Editorial & Estúdio", "Silhueta azul", "lexp-10.webp", 853, 1067]];
+let cat='Todos';
+function gal(){$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';gal()">${c}</button>`).join('');
+$('#gal').innerHTML=items.map((x,i)=>[x,i]).filter(([x])=>cat==='Todos'||x[0]===cat).map(([x,i])=>`<figure class="gi" onclick="lb(${i})"><img src="img/${x[2]}" alt="DJ Lex-P · ${x[1]}" width="${x[3]}" height="${x[4]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}
+function lb(i){const x=items[i];$('#lbc').innerHTML=`<img class="lbi" src="img/${x[2]}" alt="${x[1]}"><p style="margin-top:10px;color:#d4d4d8;font-size:.85rem">${x[1]} · toque para fechar</p>`;$('#lb').classList.add('on')}
+gal();
+const tile=x=>`<button class="tile" type="button" onclick="lb(${x[1]})" aria-label="${x[0][1]}"><img class="bl" src="img/${x[0][2]}" alt=""><img class="fg" src="img/${x[0][2]}" alt=""></button>`;
+const reelBits=items.map((x,i)=>tile([x,i])).join('');
+$('#reel').innerHTML=reelBits+reelBits;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mo.on').forEach(m=>m.classList.remove('on'))});
+function dl(n){alert&&0;toast(n+' · download iniciado (ficheiro mock)')}
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:99px;z-index:99;font-size:.85rem';document.body.append(d);setTimeout(()=>d.remove(),2200)}
+/* ---- Agenda ---- */
+$('#ag').innerHTML=[['12 DEZ','Sunset Sessions','Beira · Aqua Club','Bilhetes'],['19 DEZ','Festa de Fim de Ano','Maputo · Club Marés','Lista VIP'],['31 DEZ','Réveillon Open Air','Xai-Xai · Praia','Bilhetes'],['10 JAN','Casamento Privado','Chimoio','Privado']].map(a=>`<div class="row"><span class="date">${a[0]}</span><div><strong>${a[1]}</strong><br><small>${a[2]}</small></div><span class="st">${a[3]}</span></div>`).join('');
+/* ---- Booking form ---- */
+const TYPES=['Festival / Club','Casamento','Corporativo','Sunset','Festa privada','Outro'];
+const today=new Date().toISOString().slice(0,10);
+$('#date').min=today;
+$('#types').innerHTML=TYPES.map(t=>`<button type="button" class="type">${t}</button>`).join('');
+function pickType(name){const b=[...document.querySelectorAll('#types .type')].find(x=>x.textContent.trim()===name);if(!b)return;document.querySelectorAll('#types .type').forEach(x=>x.classList.toggle('on',x===b));$('#etype').value=name;chk(b.closest('.f'))}
+$('#types').onclick=e=>{const b=e.target.closest('.type');if(b)pickType(b.textContent.trim())};
+$('#occ').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#occ button').forEach(x=>x.classList.toggle('on',x===b));play(+b.dataset.mode);pickType(b.dataset.type)};
+let cover='A combinar';
+$('#cover').onclick=e=>{const b=e.target.closest('button');if(!b)return;cover=b.dataset.v;[...$('#cover').children].forEach(x=>x.classList.toggle('on',x===b))};
+$('#phone').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,9);e.target.value=d.replace(/(\d{2})(\d{0,3})(\d{0,4})/,(_,a,b,c)=>[a,b,c].filter(Boolean).join(' '))};
+const v=id=>($('#'+id).value||'').trim();
+function msg(f){
+ if(f.dataset.p==='1') return v('phone').replace(/\D/g,'').length===9?'':'WhatsApp com 9 dígitos';
+ const el=f.querySelector('input,textarea'); if(!el) return '';
+ const id=el.id;
+ if(f.dataset.r==='1'&&!v(id)) return 'Campo obrigatório';
+ if(id==='email'&&v(id)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v(id))) return 'E-mail inválido';
+ if(id==='date'&&v(id)<today) return 'Escolhe uma data futura';
+ return '';
+}
+function chk(f){const m=msg(f);f.classList.toggle('err',!!m);const s=f.querySelector('.m');if(s)s.textContent=m;return !m}
+document.querySelectorAll('#fm .f').forEach(f=>{f.addEventListener('focusout',e=>{if(!f.contains(e.relatedTarget))chk(f)});f.addEventListener('input',()=>{if(f.classList.contains('err'))chk(f)})});
+function summary(code){
+ return `🎧 *PEDIDO ${code}*\nArtista: DJ Lex-P\nTipo: ${v('etype')}\nData: ${v('date')}\nCidade: ${v('city')}\nLocal: ${v('place')||'—'}\nHorário: ${v('ptime')||'—'}\nViagem e estadia: ${cover}\n\n${v('name')}\nWhatsApp: ${v('cc')} ${v('phone')}\nEmail: ${v('email')}\n\n${v('note')||'—'}`}
+$('#sb').onclick=()=>{let bad=null;document.querySelectorAll('#fm .f').forEach(f=>{if(!chk(f)&&!bad)bad=f});
+ if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const b=$('#sb');b.classList.add('loading');b.disabled=true;
+ setTimeout(()=>{b.classList.remove('loading');b.disabled=false;
+  const code='#LEXP-'+new Date().getFullYear()+'-'+String(Math.floor(100+Math.random()*900));const s=summary(code);
+  $('#okc').innerHTML=`<div class="tag">PEDIDO RECEBIDO</div><div class="code">${code}</div><p style="color:var(--mut);margin-top:8px">A equipa vê a disponibilidade e fala contigo. Isto ainda não reserva a data.</p><pre id="sm"></pre><button class="btn" id="cp" type="button">Copiar resumo</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/258840000000?text=${encodeURIComponent(s)}">Enviar no WhatsApp</a><button class="btn ghost" type="button" onclick="$('#ok').classList.remove('on')">Fechar</button>`;
+  $('#sm').textContent=s;$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(s).then(()=>toast('Resumo copiado'),()=>toast('Seleciona o texto para copiar'))};
+  $('#ok').classList.add('on')},900)};
+</script>
+</body>
+</html>

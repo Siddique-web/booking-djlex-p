@@ -1,0 +1,5 @@
+DJ Lex-P · site estático
+
+Abrir index.html no navegador, ou publicar a pasta inteira (index.html + img/) em qualquer hospedagem (Vercel, Netlify, cPanel).
+Fotos em img/ (WebP, proporção original). Para trocar uma foto, substitua o ficheiro mantendo o nome .webp e ajuste width/height em index.html se a proporção mudar.
+Placeholders a trocar: número WhatsApp (wa.me/258840000000), datas da agenda e links das redes sociais.

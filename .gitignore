@@ -1,0 +1,13 @@
+# Fora do site. Não entra no GitHub.
+package-lock.json
+
+# Segredos e dependências, se aparecerem nesta pasta
+.env
+.env.*
+node_modules/
+
+# Lixo do sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
