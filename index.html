@@ -465,16 +465,19 @@ function msg(f){
 }
 function chk(f){const m=msg(f);f.classList.toggle('err',!!m);const s=f.querySelector('.m');if(s)s.textContent=m;return !m}
 document.querySelectorAll('#fm .f').forEach(f=>{f.addEventListener('focusout',e=>{if(!f.contains(e.relatedTarget))chk(f)});f.addEventListener('input',()=>{if(f.classList.contains('err'))chk(f)})});
+const BOOK_WA='258845961528',BOOK_MAIL='siddiquerego08@gmail.com';
 function summary(code){
- return `🎧 *PEDIDO ${code}*\nArtista: DJ Lex-P\nTipo: ${v('etype')}\nData: ${v('date')}\nCidade: ${v('city')}\nLocal: ${v('place')||'—'}\nHorário: ${v('ptime')||'—'}\nViagem e estadia: ${cover}\n\n${v('name')}\nWhatsApp: ${v('cc')} ${v('phone')}\nEmail: ${v('email')}\n\n${v('note')||'—'}`}
+ return [`PEDIDO ${code}`,'DJ Lex-P · Booking','',`Tipo: ${v('etype')}`,`Data: ${v('date')}`,`Cidade: ${v('city')}`,`Local: ${v('place')||'—'}`,`Horário: ${v('ptime')||'—'}`,`Viagem e estadia: ${cover}`,'',`Nome: ${v('name')}`,`WhatsApp: ${v('cc')} ${v('phone')}`,`Email: ${v('email')}`,'',`Notas: ${v('note')||'—'}`].join('\n')}
+function waLink(s){return 'https://wa.me/'+BOOK_WA+'?text='+encodeURIComponent(s)}
+function mailLink(code,s){return 'mailto:'+BOOK_MAIL+'?subject='+encodeURIComponent('Pedido '+code+' · DJ Lex-P')+'&body='+encodeURIComponent(s)}
 $('#sb').onclick=()=>{let bad=null;document.querySelectorAll('#fm .f').forEach(f=>{if(!chk(f)&&!bad)bad=f});
  if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return}
- const b=$('#sb');b.classList.add('loading');b.disabled=true;
- setTimeout(()=>{b.classList.remove('loading');b.disabled=false;
-  const code='#LEXP-'+new Date().getFullYear()+'-'+String(Math.floor(100+Math.random()*900));const s=summary(code);
-  $('#okc').innerHTML=`<div class="tag">PEDIDO RECEBIDO</div><div class="code">${code}</div><p style="color:var(--mut);margin-top:8px">A equipa vê a disponibilidade e fala contigo. Isto ainda não reserva a data.</p><pre id="sm"></pre><button class="btn" id="cp" type="button">Copiar resumo</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/258840000000?text=${encodeURIComponent(s)}">Enviar no WhatsApp</a><button class="btn ghost" type="button" onclick="$('#ok').classList.remove('on')">Fechar</button>`;
-  $('#sm').textContent=s;$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(s).then(()=>toast('Resumo copiado'),()=>toast('Seleciona o texto para copiar'))};
-  $('#ok').classList.add('on')},900)};
+ const code='#LEXP-'+new Date().getFullYear()+'-'+String(Math.floor(100+Math.random()*900));
+ const s=summary(code),wa=waLink(s),mail=mailLink(code,s);
+ window.open(wa,'_blank','noopener');
+ const a=document.createElement('a');a.href=mail;document.body.appendChild(a);a.click();a.remove();
+ $('#okc').innerHTML=`<div class="tag">PEDIDO PRONTO</div><div class="code">${code}</div><p style="color:var(--mut);margin-top:8px">O formulário preenchido foi aberto no WhatsApp +258 845 961 528 e no email siddiquerego08@gmail.com. Confirma o envio nos dois. A data ainda não fica reservada.</p><pre id="sm"></pre><a class="btn" target="_blank" rel="noopener" href="${wa}">Abrir no WhatsApp</a><a class="btn ghost" href="${mail}">Abrir no email</a><button class="btn ghost" type="button" onclick="$('#ok').classList.remove('on')">Fechar</button>`;
+ $('#sm').textContent=s;$('#ok').classList.add('on')};
 </script>
 </body>
 </html>
